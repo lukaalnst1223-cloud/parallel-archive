@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POPcorn 日本語版（非公式UI翻訳・バックアップ）</title>
+<meta name="description" content="韓国語OOC・プロンプト共有サービス POPcorn の画面を日本語化した、非公式のUI翻訳・バックアップページです。">
+<style>
+:root{--bg:#fff8ec;--surface:#fff;--text:#33251a;--muted:#7a675a;--accent:#e85d04;--accent2:#f4a261;--border:#f0ddc8;--chip:#fff1de}
+[data-theme="dark"]{--bg:#1d1712;--surface:#2a211b;--text:#fff3e4;--muted:#cdb8a6;--accent:#ff9e57;--accent2:#e85d04;--border:#4a382b;--chip:#3a2c22}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent)}header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:5}
+.wrap{max-width:980px;margin:auto;padding:0 16px}.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:900;font-size:24px}.logo span{color:var(--accent)}nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button:hover,.btn:hover{transform:translateY(-1px)}main{padding:28px 0 56px}.hero{text-align:center;padding:28px 12px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:.2em 0}.hero p{color:var(--muted)}
+#pop{font-size:72px;background:none;border:0;cursor:pointer;transition:.15s}#pop:active{transform:scale(1.18) rotate(-6deg)}
+.notice{background:var(--chip);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgb(0 0 0/.05)}
+.card h3{margin:.2em 0}.muted{color:var(--muted)}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:13px}
+section{margin-top:36px}h2{font-size:26px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit}
+label{display:block;margin:12px 0 5px;font-weight:700}.search{display:grid;grid-template-columns:1fr auto;gap:10px}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:12px;overflow:auto}iframe{width:100%;height:320px;border:1px solid var(--border);border-radius:14px;background:#fff}
+footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted)}small{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">🍿 POP<span>corn</span> 日本語版</div>
+  <nav>
+    <a class="btn" href="#main">メイン</a><a class="btn" href="#list">📋 リスト</a>
+    <a class="btn" href="#write">✍️ 投稿する</a><a class="btn" href="#tools">✂️ 抜粋ツール</a>
+    <button id="theme" type="button">🎨 テーマ</button>
+  </nav>
+</div></header>
+
+<main class="wrap" id="main">
+  <div class="hero">
+    <button id="pop" type="button" aria-label="ポップコーンを弾けさせる">🍿</button>
+    <h1>簡単で便利な<br>OOC・プロンプト共有</h1>
+    <p>ポップコーンを押すと弾けるよ。ログインすると、自分の投稿まとめ・ブックマーク・自分のショートカットも使えます（本家側の機能）。</p>
+    <p id="popMsg" aria-live="polite"></p>
+    <div class="row" style="justify-content:center">
+      <button class="primary" id="randomBtn" type="button">🎲 ランダムOOC</button>
+      <a class="btn" href="#list">📋 リストを見る</a>
+      <a class="btn" href="https://popcornooc.com/?page=list" target="_blank" rel="noopener">本家リストを開く</a>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>これは非公式の日本語UI翻訳・バックアップです。</strong><br>
+    2026年12月12日確認時点で、本家にはOOC 827件・prompt 21件のユーザー投稿がありました。
+    翻訳・再公開の許可があるとのことで、全年齢の基本公開投稿の翻訳を順次追加する予定です。今はUIとサンプルだけが入っています。
+    下の一覧は、検索・コピー・名前置換を試せるオリジナルのサンプルです。
+  </div>
+
+  <section id="list">
+    <h2>📋 リスト</h2>
+    <div class="row tabs" role="tablist" aria-label="種類">
+      <button type="button" data-tab="ooc" aria-selected="true">POPcorn.OOC</button>
+      <button type="button" data-tab="prompt" aria-selected="false">POPcorn.prompt</button>
+      <span class="muted" id="count"></span>
+    </div>
+    <p class="muted">簡単で便利なOOC作成ツール、ポップコーンです。／ 簡単で便利なNAIプロンプト共有ツール、ポップコーンです。</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="タイトルまたはタグ検索" aria-label="タイトルまたはタグ検索">
+      <button class="primary" id="searchBtn" type="button">検索</button>
+    </div>
+    <div class="row" style="margin:12px 0">
+      <span># ハッシュタグで探す</span>
+      <button type="button" class="filter" data-filter="all">全年齢</button>
+      <button type="button" class="filter" data-filter="adult">成人</button>
+      <button type="button" class="filter" data-filter="password">パスワード</button>
+    </div>
+    <div class="grid" id="cards"></div>
+    <p class="muted">1 / 1ページ　・　次へ</p>
+  </section>
+
+  <section>
+    <h2>🔥 人気OOC</h2>
+    <p class="muted">本家では、いいね数・閲覧数で人気投稿が表示されます。ここではサンプルのいいね順です。</p>
+    <div class="grid" id="popular"></div>
+  </section>
+
+  <section id="write">
+    <h2>✍️ 投稿する</h2>
+    <div class="card">
+      <p><strong>📚 シリーズOOC</strong>　OOCを複数、1つの投稿にまとめられます。</p>
+      <p><strong>🍿 ベータ版の投稿を取り込む</strong><br>
+      <span class="muted">ベータ版（POPcorn.Beta）に投稿したリンクを貼ると、内容が下の欄に入ります。タイトル・説明を書いて公開すると、現在の版に投稿されます（本家側の説明の翻訳）。</span></p>
+      <form id="writeForm">
+        <label for="title">タイトル（必須）</label><input id="title" required>
+        <label for="desc">説明（必須）</label><textarea id="desc" rows="3" required></textarea>
+        <label for="body">本文</label><textarea id="body" rows="6" placeholder="{user} と {char} を使うと、名前を変えてコピーできます。"></textarea>
+        <label for="tags"># ハッシュタグ（任意、最大10個）</label><input id="tags" placeholder="例: 優しい, 日常, ほのぼの">
+        <label>🖼️ サンプル画像（任意）</label>
+        <button type="button">📷 画像を選ぶ</button>
+        <p class="muted">アップロードすると自動でサイズを縮小して保存し、画像内のプロンプト情報（メタデータ）は削除されます。</p>
+        <label><input type="checkbox" style="width:auto"> 🔞 成人向け（閲覧前に確認ポップアップが表示されます）</label>
+        <label><input type="checkbox" style="width:auto"> 👤 自分のプロフィールを公開（チェックすると投稿にプロフィールが表示され、プロフィールページにまとまります）</label>
+        <label for="visibility">👀 公開範囲</label>
+        <select id="visibility">
+          <option>🌐 基本公開（リスト・検索・🍿ランダムに表示）</option>
+          <option>🔗 リンク公開（パスワードなしで、リンクからのみ閲覧可能）</option>
+          <option>🔒 パスワード公開（リンクとパスワードの両方が必要）</option>
+        </select>
+        <p class="muted">リンク公開・パスワード公開の投稿は、共有リンクからのみ開けます。🍿ランダムには、全年齢の基本公開投稿だけが表示されます。</p>
+        <p class="muted">本家では、OOCの公開・修正時に、タイトル・説明・本文の連投／繰り返し／広告や、ロールプレイ指示の有無がAIで確認されます。パスワード投稿にも同じ基準が適用されます。</p>
+        <button class="primary" type="submit">このブラウザ内に保存して一覧に追加</button>
+        <p id="writeMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚙️ 自分のショートカット管理</h2>
+    <div class="card">
+      <p class="muted">自分のショートカットは、ログインしたアカウントでのみ使えます（本家側の機能）。</p>
+      <div class="grid">
+        <div><label for="userName">{user} の名前</label><input id="userName" value="ルカ"></div>
+        <div><label for="charName">{char} の名前</label><input id="charName" value="キャラ"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>✂️ 抜粋ツール</h2>
+    <div class="card">
+      <p class="muted">会話テキストを貼ると、OOC／システム指示／思考過程などを取り除いて、本文だけを抜き出します。</p>
+      <textarea id="excerptIn" rows="7" placeholder="ここに会話テキストを貼ってください"></textarea>
+      <p><button class="primary" id="excerptBtn" type="button">本文だけ抜き出す</button></p>
+      <pre id="excerptOut"></pre>
+    </div>
+
+    <h2 style="margin-top:36px">🖥️ HTMLビューア</h2>
+    <div class="card">
+      <textarea id="htmlIn" rows="6">&lt;h1&gt;こんにちは🍿&lt;/h1&gt;&lt;p&gt;HTMLを貼ると、ここでプレビューできます。&lt;/p&gt;</textarea>
+      <p><button class="primary" id="htmlBtn" type="button">プレビュー</button></p>
+      <iframe id="htmlOut" sandbox="" title="HTMLプレビュー"></iframe>
+    </div>
+  </section>
+
+  <p><a href="#list">← リストに戻る</a></p>
+</main>
+
+<footer><div class="wrap">
+  🍿 POPcorn.OOC ／ POPcorn.prompt<br>
+  非公式日本語UI翻訳・バックアップ（2026-12-12作成）。本家: <a href="https://popcornooc.com/?page=list">popcornooc.com</a><br>
+  <small>ログイン・本家への投稿・いいね・ブックマーク・通報・審査などは本家側の機能で、この静的ページでは動作しません。</small>
+</div></footer>
+
+<script>
+const samples=[
+ {type:'ooc',title:'サンプル：優しい語り口',desc:'日常会話をほのぼの進めるためのオリジナルOOCサンプル。',body:'[OOC: {char}は{user}に優しく、短めのセリフと情景描写をバランスよく使ってください。]',tags:['優しい','日常'],likes:12,views:120,adult:false},
+ {type:'ooc',title:'サンプル：名前置換テスト',desc:'{user} と {char} の置換を試せます。',body:'[OOC: {user}の名前を呼びながら、{char}らしく自然に返事してください。]',tags:['テスト','名前置換'],likes:8,views:80,adult:false},
+ {type:'prompt',title:'サンプル：ポップコーンのイラスト',desc:'NAIプロンプト共有の見た目を試すサンプル。',body:'popcorn, cozy cinema, warm light, cute illustration',tags:['イラスト','映画'],likes:5,views:50,adult:false}
+];
+let posts=[...samples];
+try{posts=[...JSON.parse(localStorage.getItem('popcornJaPosts')||'[]'),...samples]}catch(e){}
+let tab='ooc',filter='all',query='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function card(p){
+ return `<article class="card"><small>${p.type==='ooc'?'POPcorn.OOC':'POPcorn.prompt'} ・ ❤️ ${p.likes||0} ・ 閲覧 ${p.views||0}</small>
+ <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="tags">${(p.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>
+ <pre>${esc(p.body||'')}</pre><div class="row">
+ <button type="button" onclick="copyText(this)" data-text="${esc(p.body||'')}">📋 コピー</button>
+ <button type="button" onclick="copyNamed(this)" data-text="${esc(p.body||'')}">名前を変えてコピー</button>
+ <button type="button" onclick="this.textContent='❤️ いいね済み'">❤️ いいね</button>
+ <button type="button" onclick="alert('通報は本家側の機能です')">🚩 通報</button></div></article>`;
+}
+function render(){
+ const list=posts.filter(p=>p.type===tab&&(filter==='all'||(filter==='adult'&&p.adult))&&(!query||p.title.includes(query)||(p.tags||[]).join(' ').includes(query)));
+ document.getElementById('cards').innerHTML=list.length?list.map(card).join(''):'<p class="muted">該当するサンプルがありません。本家の投稿は上のリンクから見られます。</p>';
+ document.getElementById('count').textContent=`全${list.length}件（サンプル）`;
+ document.getElementById('popular').innerHTML=[...posts].sort((a,b)=>(b.likes||0)-(a.likes||0)).slice(0,3).map(card).join('');
+}
+async function copyText(btn){await navigator.clipboard.writeText(btn.dataset.text);btn.textContent='✅ コピーしました'}
+async function copyNamed(btn){
+ const u=document.getElementById('userName').value||'{user}',c=document.getElementById('charName').value||'{char}';
+ await navigator.clipboard.writeText(btn.dataset.text.replaceAll('{user}',u).replaceAll('{char}',c));btn.textContent='✅ 名前を変えてコピーしました';
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+document.getElementById('searchBtn').onclick=()=>{query=document.getElementById('q').value.trim();render()};
+document.getElementById('randomBtn').onclick=()=>{const p=posts[Math.floor(Math.random()*posts.length)];alert('🎲 ランダムOOC\n\n'+p.title+'\n'+p.body)};
+let pops=0;document.getElementById('pop').onclick=()=>{pops++;document.getElementById('popMsg').textContent=`🍿 ポップコーンが弾けました！（${pops}回）`};
+document.getElementById('theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'':'dark'};
+document.getElementById('writeForm').onsubmit=e=>{e.preventDefault();
+ const p={type:tab,title:title.value,desc:desc.value,body:body.value,tags:tags.value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,10),likes:0,views:0};
+ posts.unshift(p);try{const saved=JSON.parse(localStorage.getItem('popcornJaPosts')||'[]');saved.unshift(p);localStorage.setItem('popcornJaPosts',JSON.stringify(saved))}catch(err){}
+ render();document.getElementById('writeMsg').textContent='✅ 保存しました！下の一覧で確認できます。（このブラウザ内だけの保存です）';location.hash='#list';};
+document.getElementById('excerptBtn').onclick=()=>{
+ let t=document.getElementById('excerptIn').value;
+ t=t.replace(/<thinking>[\s\S]*?<\/thinking>/gi,'').replace(/\[OOC:[\s\S]*?\]/gi,'')
+    .split('\n').filter(l=>!/^\s*(OOC|システム|system)\s*[:：]/i.test(l)).join('\n').trim();
+ document.getElementById('excerptOut').textContent=t||'（本文が見つかりませんでした）';};
+const showHtml=()=>document.getElementById('htmlOut').srcdoc=document.getElementById('htmlIn').value;
+document.getElementById('htmlBtn').onclick=showHtml;showHtml();render();
+</script>
+</body>
+</html>
