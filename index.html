@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POPcorn 日本語版（非公式UI翻訳・バックアップ）</title>
-<meta name="description" content="韓国語OOC・プロンプト共有サービス POPcorn の画面を日本語化した、非公式のUI翻訳・バックアップページです。">
+<meta name="description" content="韓国語OOC・プロンプト共有サービス POPcorn の全年齢・基本公開投稿を日本語訳した、非公式の日本語版・バックアップページです。">
 <style>
 :root{--bg:#fff8ec;--surface:#fff;--text:#33251a;--muted:#7a675a;--accent:#e85d04;--accent2:#f4a261;--border:#f0ddc8;--chip:#fff1de}
 [data-theme="dark"]{--bg:#1d1712;--surface:#2a211b;--text:#fff3e4;--muted:#cdb8a6;--accent:#ff9e57;--accent2:#e85d04;--border:#4a382b;--chip:#3a2c22}
@@ -52,10 +52,9 @@ footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted)}smal
   </div>
 
   <div class="notice">
-    <strong>これは非公式の日本語UI翻訳・バックアップです。</strong><br>
-    2026年12月12日確認時点で、本家にはOOC 827件・prompt 21件のユーザー投稿がありました。
-    翻訳・再公開の許可があるとのことで、全年齢の基本公開投稿の翻訳を順次追加する予定です。今はUIとサンプルだけが入っています。
-    下の一覧は、検索・コピー・名前置換を試せるオリジナルのサンプルです。
+    <strong>これは非公式の日本語訳版・バックアップです。</strong><br>
+    2026年12月12日時点の本家・全年齢の基本公開投稿（OOC・prompt）を日本語訳して収録しています。
+    成人向け・パスワード・リンク限定の投稿、削除表示だった投稿は含みません。各投稿に本家へのリンクがあります。
   </div>
 
   <section id="list">
@@ -77,12 +76,12 @@ footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted)}smal
       <button type="button" class="filter" data-filter="password">パスワード</button>
     </div>
     <div class="grid" id="cards"></div>
-    <p class="muted">1 / 1ページ　・　次へ</p>
+    <div class="row" style="margin:16px 0"><button type="button" id="prevPage">← 前へ</button><span class="muted" id="pageInfo"></span><button type="button" id="nextPage">次へ →</button></div>
   </section>
 
   <section>
     <h2>🔥 人気OOC</h2>
-    <p class="muted">本家では、いいね数・閲覧数で人気投稿が表示されます。ここではサンプルのいいね順です。</p>
+    <p class="muted">いいね数が記録できた投稿の上位です。</p>
     <div class="grid" id="popular"></div>
   </section>
 
@@ -149,49 +148,56 @@ footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted)}smal
 
 <footer><div class="wrap">
   🍿 POPcorn.OOC ／ POPcorn.prompt<br>
-  非公式日本語UI翻訳・バックアップ（2026-12-12作成）。本家: <a href="https://popcornooc.com/?page=list">popcornooc.com</a><br>
+  非公式日本語訳版・バックアップ（2026-12-12〜13作成、2026-12-12時点の投稿を収録）。本家: <a href="https://popcornooc.com/?page=list">popcornooc.com</a><br>
   <small>ログイン・本家への投稿・いいね・ブックマーク・通報・審査などは本家側の機能で、この静的ページでは動作しません。</small>
 </div></footer>
 
 <script>
-const samples=[
- {type:'ooc',title:'サンプル：優しい語り口',desc:'日常会話をほのぼの進めるためのオリジナルOOCサンプル。',body:'[OOC: {char}は{user}に優しく、短めのセリフと情景描写をバランスよく使ってください。]',tags:['優しい','日常'],likes:12,views:120,adult:false},
- {type:'ooc',title:'サンプル：名前置換テスト',desc:'{user} と {char} の置換を試せます。',body:'[OOC: {user}の名前を呼びながら、{char}らしく自然に返事してください。]',tags:['テスト','名前置換'],likes:8,views:80,adult:false},
- {type:'prompt',title:'サンプル：ポップコーンのイラスト',desc:'NAIプロンプト共有の見た目を試すサンプル。',body:'popcorn, cozy cinema, warm light, cute illustration',tags:['イラスト','映画'],likes:5,views:50,adult:false}
-];
-let posts=[...samples];
-try{posts=[...JSON.parse(localStorage.getItem('popcornJaPosts')||'[]'),...samples]}catch(e){}
-let tab='ooc',filter='all',query='';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function card(p){
- return `<article class="card"><small>${p.type==='ooc'?'POPcorn.OOC':'POPcorn.prompt'} ・ ❤️ ${p.likes||0} ・ 閲覧 ${p.views||0}</small>
- <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="tags">${(p.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>
- <pre>${esc(p.body||'')}</pre><div class="row">
- <button type="button" onclick="copyText(this)" data-text="${esc(p.body||'')}">📋 コピー</button>
- <button type="button" onclick="copyNamed(this)" data-text="${esc(p.body||'')}">名前を変えてコピー</button>
- <button type="button" onclick="this.textContent='❤️ いいね済み'">❤️ いいね</button>
- <button type="button" onclick="alert('通報は本家側の機能です')">🚩 通報</button></div></article>`;
+let posts=[],localPosts=[];
+try{localPosts=JSON.parse(localStorage.getItem('popcornJaPosts')||'[]')}catch(e){}
+let tab='ooc',filter='all',query='',page=1;const PER=30;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function card(p){const i=p.id||('local-'+Math.random());registry.set(i,p);
+ const meta=[p.type==='ooc'?'POPcorn.OOC':'POPcorn.prompt',p.date||'',p.author?esc(p.author):'',p.likes!=null?'❤️ '+p.likes:''].filter(Boolean).join(' ・ ');
+ return `<article class="card"><small>${meta}</small>
+ <h3>${esc(p.title)}</h3>${p.desc?`<p>${esc(p.desc)}</p>`:''}<div class="tags">${(p.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>
+ <details><summary>本文を見る</summary><pre>${esc(p.body||'')}</pre></details><div class="row">
+ <button type="button" onclick="copyText(this)" data-i="${i}">📋 コピー</button>
+ <button type="button" onclick="copyNamed(this)" data-i="${i}">名前を変えてコピー</button>
+ ${p.url?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">本家で見る</a>`:''}
+ </div></article>`;
 }
+let view=[];const registry=new Map();
 function render(){
- const list=posts.filter(p=>p.type===tab&&(filter==='all'||(filter==='adult'&&p.adult))&&(!query||p.title.includes(query)||(p.tags||[]).join(' ').includes(query)));
- document.getElementById('cards').innerHTML=list.length?list.map(card).join(''):'<p class="muted">該当するサンプルがありません。本家の投稿は上のリンクから見られます。</p>';
- document.getElementById('count').textContent=`全${list.length}件（サンプル）`;
- document.getElementById('popular').innerHTML=[...posts].sort((a,b)=>(b.likes||0)-(a.likes||0)).slice(0,3).map(card).join('');
+ const all=[...localPosts,...posts];
+ const list=all.filter(p=>p.type===tab&&(!query||p.title.includes(query)||(p.tags||[]).join(' ').includes(query)||(p.body||'').includes(query)));
+ const pages=Math.max(1,Math.ceil(list.length/PER));if(page>pages)page=pages;
+ view=list.slice((page-1)*PER,page*PER);
+ document.getElementById('cards').innerHTML=view.length?view.map(card).join(''):'<p class="muted">該当する投稿がありません。</p>';
+ document.getElementById('count').textContent=`全${list.length}件`;
+ document.getElementById('pageInfo').textContent=`${page} / ${pages}ページ`;
+ document.getElementById('prevPage').disabled=page<=1;
+ document.getElementById('nextPage').disabled=page>=pages;
+ const pop=[...all].filter(p=>p.likes!=null).sort((a,b)=>b.likes-a.likes).slice(0,3);
+ document.getElementById('popular').innerHTML=pop.map(p=>card(p)).join('')||'<p class="muted">いいね数が記録できた投稿がありません。</p>';
 }
-async function copyText(btn){await navigator.clipboard.writeText(btn.dataset.text);btn.textContent='✅ コピーしました'}
+async function copyText(btn){const p=registry.get(btn.dataset.i);await navigator.clipboard.writeText(p.body||'');btn.textContent='✅ コピーしました'}
 async function copyNamed(btn){
  const u=document.getElementById('userName').value||'{user}',c=document.getElementById('charName').value||'{char}';
- await navigator.clipboard.writeText(btn.dataset.text.replaceAll('{user}',u).replaceAll('{char}',c));btn.textContent='✅ 名前を変えてコピーしました';
+ const p=registry.get(btn.dataset.i);await navigator.clipboard.writeText((p.body||'').replaceAll('{{user}}',u).replaceAll('{{char}}',c).replaceAll('{user}',u).replaceAll('{char}',c));btn.textContent='✅ 名前を変えてコピーしました';
 }
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;page=1;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
-document.getElementById('searchBtn').onclick=()=>{query=document.getElementById('q').value.trim();render()};
-document.getElementById('randomBtn').onclick=()=>{const p=posts[Math.floor(Math.random()*posts.length)];alert('🎲 ランダムOOC\n\n'+p.title+'\n'+p.body)};
+document.getElementById('searchBtn').onclick=()=>{query=document.getElementById('q').value.trim();page=1;render()};
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('searchBtn').click()});
+document.getElementById('prevPage').onclick=()=>{if(page>1){page--;render();location.hash='#list'}};
+document.getElementById('nextPage').onclick=()=>{page++;render();location.hash='#list'};
+document.getElementById('randomBtn').onclick=()=>{const ooc=posts.filter(p=>p.type==='ooc');const p=ooc[Math.floor(Math.random()*ooc.length)];if(p)alert('🎲 ランダムOOC\n\n'+p.title+'\n\n'+p.body)};
 let pops=0;document.getElementById('pop').onclick=()=>{pops++;document.getElementById('popMsg').textContent=`🍿 ポップコーンが弾けました！（${pops}回）`};
 document.getElementById('theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'':'dark'};
 document.getElementById('writeForm').onsubmit=e=>{e.preventDefault();
  const p={type:tab,title:title.value,desc:desc.value,body:body.value,tags:tags.value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,10),likes:0,views:0};
- posts.unshift(p);try{const saved=JSON.parse(localStorage.getItem('popcornJaPosts')||'[]');saved.unshift(p);localStorage.setItem('popcornJaPosts',JSON.stringify(saved))}catch(err){}
+ localPosts.unshift(p);try{localStorage.setItem('popcornJaPosts',JSON.stringify(localPosts))}catch(err){}
  render();document.getElementById('writeMsg').textContent='✅ 保存しました！下の一覧で確認できます。（このブラウザ内だけの保存です）';location.hash='#list';};
 document.getElementById('excerptBtn').onclick=()=>{
  let t=document.getElementById('excerptIn').value;
@@ -200,6 +206,7 @@ document.getElementById('excerptBtn').onclick=()=>{
  document.getElementById('excerptOut').textContent=t||'（本文が見つかりませんでした）';};
 const showHtml=()=>document.getElementById('htmlOut').srcdoc=document.getElementById('htmlIn').value;
 document.getElementById('htmlBtn').onclick=showHtml;showHtml();render();
+fetch('posts.json').then(r=>r.json()).then(d=>{posts=d;render()}).catch(()=>{document.getElementById('count').textContent='投稿データを読み込めませんでした'});
 </script>
 </body>
 </html>
